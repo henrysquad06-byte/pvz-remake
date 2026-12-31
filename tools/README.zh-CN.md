@@ -19,6 +19,7 @@ tools/
 │   └── test.ts
 ├── preview/check-imports.ts    # 检查 Cocos 预览的模块映射
 ├── profile/ios.ts              # iOS 上的 JS 性能采样
+├── xcode/                      # 在 Xcode 中打开 Cocos 生成的 macOS 和 iOS 原生工程
 ├── pvz/                        # 原版 PAK 的导入与转换，anim-defs.json 和 ui-strings.json
 ├── resources/                  # 应用图标，字体与图像超分辨率
 │   └── licenses/               # 资源处理工具的第三方许可证

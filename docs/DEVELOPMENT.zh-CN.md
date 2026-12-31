@@ -254,6 +254,13 @@ npm run build:web:debug
 - 该命令会先清除构建目录中的旧资源和应用（见[原生构建输出](#原生构建输出)）。
 - Xcode 会在签名前去除 Release 可执行文件的符号（约小三分之一，见 `native/engine/ios/CMakeLists.txt`），所以配置了开发者团队的签名版本依然有效。
 
+要在 Xcode 中准备并打开 macOS 或 iOS 原生工程，以便手动编辑或在设备上测试：
+
+- `npm run xcode:macos:debug` 或 `npm run xcode:macos:release`
+- `npm run xcode:ios:debug` 或 `npm run xcode:ios:release`
+
+这些命令会运行对应的原生编译（包括 `cocos make`），然后打开生成在 `build/mac/`、`build/mac-arm64-release/` 或 `build/ios/` 下的 `.xcodeproj` 或 `.xcworkspace`。启动器需要 macOS 和 Xcode。源码配置位于 `native/engine/mac/` 和 `native/engine/ios/`；详见 `tools/xcode/README.md`。
+
 ### 原生构建输出
 
 原生构建会保留输出目录，而构建工具不会用新文件覆盖已存在的原始资源。同一 UUID 下内容会变化的文件，如每次打包基础内容都会变化的 `assets/resources/base.zip`，会一直保持首次构建时的内容；新代码遇到旧内容，游戏就无法启动。
