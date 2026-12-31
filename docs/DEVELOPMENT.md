@@ -254,6 +254,13 @@ On macOS with Xcode, `npm run compile:ios:release` exports the current resources
 - The command clears the build's old assets and apps first (see [Native build output](#native-build-output)).
 - Xcode strips the Release executable of its symbols, about a third of its size, before signing it (`native/engine/ios/CMakeLists.txt`), so a build signed with a developer team stays valid.
 
+To prepare and open the native project in Xcode for manual editing or device testing:
+
+- `npm run xcode:macos:debug` or `npm run xcode:macos:release`
+- `npm run xcode:ios:debug` or `npm run xcode:ios:release`
+
+These commands run the matching native compile (including `cocos make`) and open the generated `.xcodeproj` or `.xcworkspace` under `build/mac/`, `build/mac-arm64-release/`, or `build/ios/`. The launcher requires macOS and Xcode. The source configuration remains in `native/engine/mac/` and `native/engine/ios/`; see `tools/xcode/README.md` for details.
+
 ### Native build output
 
 A native build keeps its output folder, and the builder never copies a raw asset over one that is already there. A file that changes under the same UUID, as `assets/resources/base.zip` does every time the base content is packed, would stay as it was first built; the new code then meets old content and the game does not start.

@@ -19,6 +19,9 @@ tools/
 │   └── test.ts
 ├── preview/check-imports.ts    # Checks the Cocos preview's module mapping
 ├── profile/ios.ts              # iOS JS performance sampling
+├── xcode/                      # Opens generated Cocos macOS and iOS native projects in Xcode
+│   ├── README.md
+│   └── open-project.ts
 ├── pvz/                        # Original PAK import and conversion, anim-defs.json and ui-strings.json
 ├── resources/                  # App icons, font and image super-resolution
 │   └── licenses/               # Third-party licenses of the resource processing tools
